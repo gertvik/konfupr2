@@ -1,20 +1,6 @@
-# Конфигурационный файл для анализа пакетов
-
-# Имя анализируемого пакета
 package_name = "example-package"
-
-# URL-адрес репозитория или путь к файлу тестового репозитория
 repository_url = "https://github.com/example/repo"
-
-# Режим работы с тестовым репозиторием: local, remote, file
 test_repository_mode = "remote"
-
-# Версия пакета
 package_version = "1.0.0"
-
-# Режим вывода зависимостей в формате ASCII-дерева
 ascii_tree_output = true
-
-# Подстрока для фильтрации пакетов (может быть пустой)
 filter_substring = "example"
-

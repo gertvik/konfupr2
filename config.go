@@ -8,7 +8,6 @@ import (
 	"github.com/pelletier/go-toml/v2"
 )
 
-// Config представляет структуру конфигурационного файла
 type Config struct {
 	PackageName        string `toml:"package_name"`
 	RepositoryURL      string `toml:"repository_url"`
@@ -18,21 +17,17 @@ type Config struct {
 	FilterSubstring    string `toml:"filter_substring"`
 }
 
-// Validate проверяет корректность конфигурации и возвращает ошибки
 func (c *Config) Validate() []error {
 	var errors []error
 
-	// Проверка имени пакета
 	if strings.TrimSpace(c.PackageName) == "" {
 		errors = append(errors, fmt.Errorf("package_name: не может быть пустым"))
 	}
 
-	// Проверка URL репозитория или пути к файлу
 	if strings.TrimSpace(c.RepositoryURL) == "" {
 		errors = append(errors, fmt.Errorf("repository_url: не может быть пустым"))
 	}
 
-	// Проверка режима работы с тестовым репозиторием
 	validModes := map[string]bool{
 		"local":  true,
 		"remote": true,
@@ -42,18 +37,13 @@ func (c *Config) Validate() []error {
 		errors = append(errors, fmt.Errorf("test_repository_mode: должен быть одним из: local, remote, file (получено: %s)", c.TestRepositoryMode))
 	}
 
-	// Проверка версии пакета
 	if strings.TrimSpace(c.PackageVersion) == "" {
 		errors = append(errors, fmt.Errorf("package_version: не может быть пустым"))
 	}
 
-	// filter_substring может быть пустым (опциональный параметр)
-	// ascii_tree_output - булево значение, всегда валидно
-
 	return errors
 }
 
-// LoadConfig загружает конфигурацию из TOML файла
 func LoadConfig(configPath string) (*Config, error) {
 	data, err := os.ReadFile(configPath)
 	if err != nil {
@@ -65,7 +55,6 @@ func LoadConfig(configPath string) (*Config, error) {
 		return nil, fmt.Errorf("ошибка парсинга TOML: %w", err)
 	}
 
-	// Валидация конфигурации
 	if validationErrors := config.Validate(); len(validationErrors) > 0 {
 		var errorMessages []string
 		for _, err := range validationErrors {
@@ -77,7 +66,6 @@ func LoadConfig(configPath string) (*Config, error) {
 	return &config, nil
 }
 
-// PrintConfig выводит все параметры конфигурации в формате ключ-значение
 func (c *Config) PrintConfig() {
 	fmt.Println("=== Параметры конфигурации ===")
 	fmt.Printf("package_name: %s\n", c.PackageName)
@@ -88,4 +76,3 @@ func (c *Config) PrintConfig() {
 	fmt.Printf("filter_substring: %s\n", c.FilterSubstring)
 	fmt.Println("==============================")
 }
-
